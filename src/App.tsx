@@ -1,357 +1,545 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
-import { 
-  Database, 
-  Cpu, 
-  Rocket, 
-  ArrowRight, 
-  Globe, 
-  Monitor, 
-  MemoryStick as Memory,
-  Linkedin,
-  Github,
-  FlaskConical
+import React, { useState } from 'react';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Mail,
+  MapPin,
+  Menu,
+  X,
 } from 'lucide-react';
+import { CASE_STUDIES, CaseStudy, PROCESS_STEPS, TOOLKIT } from './data/projects';
+import { ProjectPreview } from './components/ProjectMockups';
+import { CaseStudyModal } from './components/CaseStudyModal';
+import { ContactModal } from './components/ContactModal';
 
-const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
+const EMAIL = 'aloksharma.dev0@gmail.com';
+const GITHUB_URL = 'https://github.com/Alok-sharma-001';
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+function HeroSpotlight({ onSelect }: { onSelect: (study: CaseStudy) => void }) {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const active = CASE_STUDIES[activeIdx];
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? 'bg-editorial-bg/80 backdrop-blur-2xl border-b border-editorial-black/10 py-4' : 'bg-transparent py-6'}`}>
-      <div className="flex items-center justify-between px-6 md:px-16 max-w-7xl mx-auto">
-        <div className="flex items-center gap-6">
-          <div className="w-10 h-10 bg-editorial-black flex items-center justify-center text-white text-[10px] font-sans font-bold tracking-widest shrink-0">
-            DSA
-          </div>
-          <span className="font-sans text-[10px] uppercase tracking-[0.4em] font-black hidden sm:block">Archive No. 042</span>
-        </div>
-        <div className="hidden md:flex gap-12 font-sans text-[10px] uppercase tracking-[0.2em] font-bold">
-          <a href="#case-studies" className="hover:text-editorial-gold border-b border-editorial-black pb-1">Case Studies</a>
-          <a href="#topology" className="hover:text-editorial-gold transition-colors">Topology</a>
-          <a href="#architecture" className="hover:text-editorial-gold transition-colors">Architecture</a>
-          <a href="#contact" className="hover:text-editorial-gold transition-colors">Contact</a>
-        </div>
-        <button className="px-6 py-2.5 bg-editorial-black text-white font-sans text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-editorial-gold transition-all active:scale-95 cursor-pointer">
-          Init Session
-        </button>
-      </div>
-    </nav>
-  );
-};
-
-const Hero = () => {
-  return (
-    <section className="min-h-screen flex items-center justify-center relative px-6 md:px-16 pt-32 pb-24 overflow-hidden">
-      <div className="max-w-7xl mx-auto w-full z-10 grid grid-cols-12 relative items-center">
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="col-span-12 md:col-span-8 relative z-10"
-        >
-          <div className="mb-8 flex items-center gap-4">
-            <span className="text-[10px] uppercase tracking-[0.5em] font-sans font-bold text-editorial-gold">Intelligence Engineered</span>
-            <div className="h-px w-16 bg-editorial-gold/50"></div>
-          </div>
-          
-          <h1 className="text-[80px] md:text-[130px] leading-[0.8] font-black tracking-tighter uppercase mb-10">
-            Systems<br/>
-            <span className="italic font-light font-serif capitalize text-editorial-accent tracking-normal">Architected</span>
-          </h1>
-          
-          <div className="grid grid-cols-12 gap-8 mt-2">
-            <div className="col-span-12 md:col-span-10">
-              <p className="text-sm md:text-base leading-relaxed text-editorial-muted border-l-2 border-editorial-black/10 pl-6 mb-12 max-w-xl">
-                A deep dive into the engineering of contemporary intelligent systems. Investigating how complex data visions manifest across scalable architectures in the modern era.
-              </p>
-              
-              <div className="flex flex-wrap items-center gap-8">
-                <button className="px-10 py-5 bg-editorial-black text-white font-sans text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-editorial-gold transition-all shadow-xl shadow-editorial-black/10 active:scale-95 cursor-pointer text-center">
-                  Explore Research
-                </button>
-                <div className="flex flex-col">
-                  <span className="text-[10px] uppercase tracking-widest font-sans opacity-40 italic">01 / 05 Series</span>
-                  <span className="text-[9px] uppercase tracking-[0.5em] font-bold">2026 Edition</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div 
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.2, delay: 0.3, ease: 'easeOut' }}
-          className="col-span-12 md:col-span-4 hidden lg:block relative"
-        >
-          <div className="glass-panel w-full aspect-[3/4] p-2 plate-shadow relative z-10">
-            <div className="flex-grow bg-[#E8E4DB] h-full relative flex items-center justify-center overflow-hidden">
-              <div className="absolute inset-0 flex items-center justify-center opacity-10">
-                <div className="w-[400px] h-[400px] border border-editorial-black rounded-full scale-125"></div>
-                <div className="w-[300px] h-[300px] border border-editorial-black rounded-full absolute translate-x-12 translate-y-12"></div>
-              </div>
-              <div className="w-[80%] h-[80%] bg-white border border-editorial-black/5 shadow-inner flex items-center justify-center relative p-8">
-                <Memory className="w-16 h-16 text-editorial-black opacity-20" />
-                <div className="absolute bottom-4 left-4 text-[8px] font-sans text-editorial-black/40 uppercase tracking-widest">
-                  Module No. 042 / A
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="absolute -left-6 bottom-32 rotate-90 origin-left">
-            <span className="text-[9px] uppercase tracking-[1em] font-sans text-editorial-black/20">Data Structures Dept.</span>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-};
-
-const Topology = () => {
-  return (
-    <section className="py-24 px-6 md:px-16 bg-editorial-bg relative z-10 overflow-hidden border-t border-editorial-black/10" id="topology">
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="text-center mb-24">
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <div className="h-px w-12 bg-editorial-gold"></div>
-            <span className="text-[10px] uppercase tracking-[0.5em] font-sans font-bold text-editorial-gold">Infrastructure Study</span>
-            <div className="h-px w-12 bg-editorial-gold"></div>
-          </div>
-          <h2 className="text-[48px] md:text-[64px] tracking-[-0.04em] font-black font-serif text-editorial-black mb-6 uppercase">System <span className="italic font-light">Topology.</span></h2>
-          <p className="text-sm uppercase tracking-[0.2em] text-editorial-muted max-w-xl mx-auto font-bold opacity-60">Visualizing high-performance neural architecture.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16 items-start relative mt-8">
-          {/* Node 1: Ingestion */}
-          <motion.div 
-            whileHover={{ y: -8 }}
-            className="p-8 border border-editorial-black/10 bg-white/50 relative group"
-          >
-            <div className="w-12 h-12 bg-editorial-black flex items-center justify-center text-white mb-8">
-              <Database className="w-6 h-6" />
-            </div>
-            <h4 className="text-[14px] font-bold uppercase tracking-[0.2em] text-editorial-black mb-4">Data Ingestion</h4>
-            <p className="text-[13px] text-editorial-muted font-medium leading-relaxed mb-6">Real-time streaming & batch processing at petabyte scale.</p>
-            <div className="flex gap-1.5">
-              <div className="w-8 h-px bg-editorial-black/20"></div>
-              <div className="w-12 h-px bg-editorial-black"></div>
-              <div className="w-6 h-px bg-editorial-black/20"></div>
-            </div>
-          </motion.div>
-
-          {/* Node 2: Processing (Center) */}
-          <motion.div 
-            whileHover={{ y: -8 }}
-            className="p-8 bg-editorial-black text-white relative z-10 shadow-2xl group"
-          >
-            <div className="w-12 h-12 bg-editorial-gold flex items-center justify-center text-editorial-black mb-8">
-              <Cpu className="w-6 h-6" />
-            </div>
-            <h4 className="text-[14px] font-bold uppercase tracking-[0.2em] mb-4">Neural Core</h4>
-            <p className="text-[13px] opacity-70 font-medium leading-relaxed mb-6">Distributed training and inference using accelerator clusters.</p>
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 text-[9px] font-bold uppercase tracking-widest">
-              <span className="w-1 h-1 rounded-full bg-white animate-pulse"></span> Active Index
-            </div>
-          </motion.div>
-
-          {/* Node 3: Deployment */}
-          <motion.div 
-            whileHover={{ y: -8 }}
-            className="p-8 border border-editorial-black/10 bg-white/50 relative group"
-          >
-            <div className="w-12 h-12 bg-editorial-black flex items-center justify-center text-white mb-8">
-              <Rocket className="w-6 h-6" />
-            </div>
-            <h4 className="text-[14px] font-bold uppercase tracking-[0.2em] text-editorial-black mb-4">Edge Deployment</h4>
-            <p className="text-[13px] text-editorial-muted font-medium leading-relaxed mb-6">Global model serving via optimized runtimes.</p>
-            <div className="flex gap-4 text-editorial-black/40">
-              <Globe className="w-4 h-4" />
-              <Monitor className="w-4 h-4" />
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const CaseStudyCard = ({ title, tag, description, metrics, pipeline }: any) => {
-  return (
-    <motion.article 
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8 }}
-      className="bg-white border border-editorial-black/5 p-8 md:p-14 mb-16 shadow-sm hover:shadow-xl transition-all duration-700 group relative"
-    >
-      <div className="absolute top-0 right-0 p-8">
-        <span className="text-[24px] font-serif italic text-editorial-gold opacity-40">0{title.length % 9}</span>
-      </div>
-      
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-12 relative z-10">
-        <div className="col-span-1 md:col-span-5 flex flex-col justify-between">
-          <div>
-            <div className="inline-flex items-center gap-2 mb-8">
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-editorial-gold">{tag}</span>
-              <div className="w-8 h-px bg-editorial-gold/40"></div>
-            </div>
-            <h3 className="text-[40px] font-serif font-black tracking-tight text-editorial-black mb-6 leading-[1.1]">{title}</h3>
-            <p className="text-[15px] text-editorial-muted mb-10 leading-relaxed font-medium">{description}</p>
-            
-            <div className="mb-10 p-4 border border-editorial-black/5 bg-editorial-bg hidden sm:block">
-              <div className="text-[9px] font-bold uppercase tracking-[0.3em] text-editorial-black/40 mb-4">Folio Pipeline</div>
-              <div className="flex items-center gap-3">
-                <div className="text-[10px] font-bold uppercase tracking-widest">{pipeline.start}</div>
-                <div className="flex-1 h-px bg-editorial-black/10"></div>
-                <div className="text-[10px] font-bold uppercase tracking-widest text-editorial-gold italic">{pipeline.center}</div>
-                <div className="flex-1 h-px bg-editorial-black/10"></div>
-                <div className="text-[10px] font-bold uppercase tracking-widest">{pipeline.end}</div>
-              </div>
-            </div>
-          </div>
-          
-          <button className="inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] font-bold text-editorial-black hover:text-editorial-gold transition-colors duration-300 w-max group/link cursor-pointer border-b border-editorial-black/20 pb-1">
-            Review Folder <ArrowRight className="w-3 h-3 transform group-hover/link:translate-x-1 transition-transform" />
-          </button>
-        </div>
-
-        <div className="col-span-1 md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-px bg-editorial-black/5">
-          {Object.entries(metrics).map(([key, value]: [string, any]) => (
-            <div key={key} className="bg-white p-8">
-              <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-editorial-black/40 mb-3">{key}</h4>
-              <div className="text-[13px] text-editorial-black font-medium leading-relaxed">
-                {key === "Impact" ? (
-                  <span className="text-[32px] font-serif italic text-editorial-black block font-bold leading-none mt-2">{value}</span>
-                ) : value}
-              </div>
-            </div>
+    <div className="rounded-2xl border border-[#141413]/15 bg-[#FAF8F3] overflow-hidden">
+      <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-[#141413]/10 bg-[#F4F1EA]">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-[#57534E]">
+          Featured Preview
+        </span>
+        <div className="flex items-center gap-1">
+          {CASE_STUDIES.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveIdx(idx)}
+              className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors cursor-pointer ${
+                activeIdx === idx
+                  ? 'bg-[#141413] text-[#FAF8F3]'
+                  : 'text-[#57534E] hover:bg-[#E9E4D8] hover:text-[#141413]'
+              }`}
+            >
+              {item.index}
+            </button>
           ))}
         </div>
       </div>
-    </motion.article>
-  );
-};
 
-const CaseStudies = () => {
-  return (
-    <section className="py-24 px-6 md:px-16 bg-editorial-bg relative z-10 border-t border-editorial-black/10" id="case-studies">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-4 mb-6">
-              <span className="text-[10px] uppercase tracking-[0.5em] font-sans font-bold text-editorial-gold">Field Analysis</span>
-              <div className="h-px w-16 bg-editorial-gold"></div>
-            </div>
-            <h2 className="text-[48px] md:text-[64px] leading-none font-serif font-black text-editorial-black mb-6 uppercase">Selected <span className="italic font-light">Studies.</span></h2>
-            <p className="text-sm md:text-base text-editorial-muted font-medium leading-relaxed">Deep dives into the technical manifesting of complex challenges and the intelligent architectures engineered to solve them.</p>
-          </div>
-          <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold opacity-30 italic">
-            Vol. 03 / A — Series 01
-          </div>
-        </div>
-        
-        <CaseStudyCard 
-          title="NeuralProphet Forecasting"
-          tag="Predictive Design"
-          description="Engineered a robust time-series forecasting pipeline to predict high-frequency market anomalies with sub-millisecond latency."
-          pipeline={{ start: "Input", center: "Ensemble", end: "Signal" }}
-          metrics={{
-            "Problem": "Legacy systems failed to detect micro-trend anomalies before execution impact.",
-            "Architecture": "Hybrid Transformer-LSTM ensemble with attention mechanisms.",
-            "Dataset": "50TB+ high-frequency tick data, engineered into 120+ temporal features.",
-            "Impact": "94% Precision"
-          }}
-        />
-
-        <CaseStudyCard 
-          title="BioScan Pathology AI"
-          tag="Visual Index"
-          description="Architected a scalable computer vision system for automated cellular anomaly detection in gigapixel pathology slides."
-          pipeline={{ start: "Image", center: "ResNet-V", end: "Index" }}
-          metrics={{
-            "Problem": "Manual slide analysis was bottlenecking diagnostic throughput by 60%.",
-            "Architecture": "Custom ResNet-50 variant with multi-scale feature pyramids.",
-            "Dataset": "1M+ annotated whole-slide images (WSI) processed via distributed pipeline.",
-            "Impact": "0.92 AUC-ROC"
-          }}
-        />
+      <div className="group cursor-pointer" onClick={() => onSelect(active)}>
+        <ProjectPreview study={active} aspectClass="aspect-[16/10]" />
       </div>
-    </section>
-  );
-};
 
-const Footer = () => {
-  return (
-    <footer className="bg-editorial-bg w-full py-24 border-t border-editorial-black/10 relative z-10">
-      <div className="max-w-7xl mx-auto px-6 md:px-16">
-        <div className="grid grid-cols-12 gap-12 mb-20">
-          <div className="col-span-12 md:col-span-6">
-            <div className="text-[24px] font-bold font-sans tracking-tight text-editorial-black mb-6">DS/ARCHITECT</div>
-            <p className="text-sm text-editorial-muted max-w-xs leading-relaxed font-medium">
-              A studio dedicated to the engineering of high-performance intelligence and the architecture of the modern data era.
-            </p>
-          </div>
-          <div className="col-span-6 md:col-span-3">
-             <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-editorial-black/40 mb-6 block">Navigation</span>
-             <ul className="space-y-4 text-[11px] font-bold uppercase tracking-widest">
-               <li><a href="#" className="hover:text-editorial-gold transition-colors">Case Studies</a></li>
-               <li><a href="#" className="hover:text-editorial-gold transition-colors">Topology</a></li>
-               <li><a href="#" className="hover:text-editorial-gold transition-colors">Intelligence</a></li>
-             </ul>
-          </div>
-          <div className="col-span-6 md:col-span-3">
-             <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-editorial-black/40 mb-6 block">Index</span>
-             <ul className="space-y-4 text-[11px] font-bold uppercase tracking-widest">
-               <li><a href="#" className="hover:text-editorial-gold transition-colors">LinkedIn</a></li>
-               <li><a href="#" className="hover:text-editorial-gold transition-colors">GitHub</a></li>
-               <li><a href="#" className="hover:text-editorial-gold transition-colors">Archive</a></li>
-             </ul>
-          </div>
+      <div className="px-5 py-4 border-t border-[#141413]/10 flex items-center justify-between gap-3 bg-[#FAF8F3]">
+        <div className="min-w-0">
+          <h2 className="text-sm font-bold text-[#141413] truncate">{active.title}</h2>
+          <p className="text-xs text-[#57534E] truncate">{active.category}</p>
         </div>
-        
-        <div className="flex flex-col md:flex-row justify-between items-center pt-12 border-t border-editorial-black/10 gap-8">
-          <div className="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.2em] text-editorial-muted">© 2026 DS/ARCHITECT. All Rights Reserved.</div>
-          <div className="flex items-center gap-1">
-            <div className="w-10 h-10 border border-editorial-black/10 flex items-center justify-center hover:bg-editorial-black hover:text-white cursor-pointer transition-all">
-              <span className="text-xs">←</span>
-            </div>
-            <div className="w-10 h-10 bg-editorial-black text-white flex items-center justify-center cursor-pointer">
-              <span className="text-[9px] tracking-tighter font-bold uppercase">Back</span>
-            </div>
-          </div>
-        </div>
+        <button
+          type="button"
+          onClick={() => onSelect(active)}
+          className="px-3.5 py-1.5 rounded-full bg-[#141413] text-[#FAF8F3] text-xs font-medium hover:bg-[#B85D3B] transition-colors shrink-0 cursor-pointer"
+        >
+          Inspect
+        </button>
       </div>
-    </footer>
+    </div>
   );
-};
+}
 
 export default function App() {
-  return (
-    <div className="relative min-h-screen bg-editorial-bg text-editorial-black overflow-hidden selection:bg-editorial-gold/20">
-      <div className="bg-noise" />
-      
-      {/* Grid Guidelines */}
-      <div className="editorial-grid-line left-6 md:left-16" />
-      <div className="editorial-grid-line right-6 md:right-16" />
+  const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
+  const [contactOpen, setContactOpen] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-      <Navbar />
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      setContactOpen(true);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F4F1EA] text-[#141413] relative selection:bg-[#B85D3B]/20">
+      <div className="paper-grain" />
+
+      {/* Top Navigation */}
+      <header className="sticky top-0 z-30 bg-[#F4F1EA]/95 backdrop-blur-md border-b border-[#141413]/10">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+          <a href="#" className="flex items-center gap-2.5 group">
+            <span className="w-7 h-7 rounded-md bg-[#141413] text-[#FAF8F3] text-xs font-mono font-semibold flex items-center justify-center group-hover:bg-[#B85D3B] transition-colors">
+              AS
+            </span>
+            <span className="font-semibold text-sm tracking-tight text-[#141413]">
+              Alok Sharma
+            </span>
+            <span className="hidden sm:inline text-xs font-mono text-[#57534E]">
+              / UI &amp; UX Designer
+            </span>
+          </a>
+
+          <nav
+            aria-label="Primary"
+            className="hidden md:flex items-center gap-8 text-[13px] font-medium text-[#57534E]"
+          >
+            <a href="#work" className="hover:text-[#141413] transition-colors">
+              Work
+            </a>
+            <a href="#process" className="hover:text-[#141413] transition-colors">
+              Process
+            </a>
+            <a href="#about" className="hover:text-[#141413] transition-colors">
+              About
+            </a>
+            <a href="#contact" className="hover:text-[#141413] transition-colors">
+              Contact
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setContactOpen(true)}
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#141413] text-[#FAF8F3] text-xs font-medium hover:bg-[#B85D3B] transition-colors cursor-pointer"
+            >
+              <span>Let’s Talk</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              className="md:hidden p-2 rounded-lg border border-[#141413]/15 text-[#141413]"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-[#141413]/10 bg-[#FAF8F3] px-5 py-4 space-y-3 text-sm font-medium">
+            <a href="#work" onClick={() => setMobileMenuOpen(false)} className="block py-1">
+              Selected Work
+            </a>
+            <a href="#process" onClick={() => setMobileMenuOpen(false)} className="block py-1">
+              Design Process
+            </a>
+            <a href="#about" onClick={() => setMobileMenuOpen(false)} className="block py-1">
+              About &amp; Resume
+            </a>
+            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block py-1">
+              Contact
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setContactOpen(true);
+              }}
+              className="w-full py-2.5 rounded-full bg-[#141413] text-[#FAF8F3] text-xs font-medium"
+            >
+              Let’s Talk
+            </button>
+          </div>
+        )}
+      </header>
+
       <main>
-        <Hero />
-        <Topology />
-        <CaseStudies />
+        {/* Hero */}
+        <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-16 sm:pb-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF8F3] border border-[#141413]/12 text-xs font-medium text-[#141413]">
+                <span className="w-2 h-2 rounded-full bg-[#2F5E4E]" />
+                <span>Open for UI/UX &amp; Product Design roles</span>
+              </div>
+
+              <h1 className="text-5xl sm:text-6xl lg:text-[64px] font-bold tracking-[-0.03em] leading-[1.02] text-[#141413]">
+                Crafting interfaces that feel{' '}
+                <span className="font-serif italic font-normal text-[#B85D3B] text-[1.12em]">
+                  effortless.
+                </span>
+              </h1>
+
+              <p className="text-[15px] sm:text-base text-[#57534E] leading-relaxed max-w-lg">
+                I’m <strong className="font-semibold text-[#141413]">Alok Sharma</strong>, a UI/UX
+                &amp; Product Designer who also ships production code. I turn complex ideas into
+                calm, intuitive web products.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="#work"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#141413] text-[#FAF8F3] text-sm font-medium hover:bg-[#B85D3B] transition-colors"
+                >
+                  <span>Explore Case Studies</span>
+                  <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FAF8F3] border border-[#141413]/15 text-[#141413] text-sm font-medium hover:bg-[#E9E4D8] transition-colors cursor-pointer"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="w-4 h-4 text-[#2F5E4E]" aria-hidden="true" />
+                      <span>Email Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
+                      <span>Copy Email</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <HeroSpotlight onSelect={setSelectedStudy} />
+            </div>
+          </div>
+        </section>
+
+        {/* Selected Work */}
+        <section
+          id="work"
+          className="border-t border-[#141413]/10 py-16 sm:py-24 max-w-6xl mx-auto px-5 sm:px-8"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <span className="text-xs font-mono uppercase tracking-wider text-[#B85D3B]">
+                Selected Work
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.02em] mt-1.5 text-[#141413]">
+                Shipped products &amp;{' '}
+                <span className="font-serif italic font-normal text-[1.08em]">case studies</span>
+              </h2>
+            </div>
+            <p className="text-sm text-[#57534E] max-w-sm">
+              Every project below is live in production. Open any case study for UX decisions or
+              visit the live product.
+            </p>
+          </div>
+
+          <div className="space-y-8">
+            {CASE_STUDIES.map((study) => (
+              <article
+                key={study.id}
+                className="group rounded-2xl border border-[#141413]/12 bg-[#FAF8F3] overflow-hidden hover:border-[#141413]/25 transition-colors"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                  {/* Real Live Product Screenshot */}
+                  <div
+                    onClick={() => setSelectedStudy(study)}
+                    className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-[#141413]/10 cursor-pointer"
+                  >
+                    <ProjectPreview study={study} />
+                  </div>
+
+                  {/* Case Study Copy */}
+                  <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#57534E]">
+                        <span>
+                          {study.index} · {study.category}
+                        </span>
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#E9E4D8] text-[#141413] text-[11px]">
+                          {study.status}
+                        </span>
+                      </div>
+
+                      <h3 className="text-2xl sm:text-[28px] font-bold tracking-[-0.02em] text-[#141413]">
+                        {study.title}
+                      </h3>
+
+                      <p className="text-sm font-medium text-[#B85D3B]">{study.tagline}</p>
+
+                      <p className="text-sm text-[#57534E] leading-relaxed">{study.summary}</p>
+
+                      <div className="flex flex-wrap gap-1.5 pt-2">
+                        {study.deliverables.map((item) => (
+                          <span
+                            key={item}
+                            className="text-xs px-2.5 py-1 rounded-md bg-[#F4F1EA] border border-[#141413]/10 text-[#141413]"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#141413]/10">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedStudy(study)}
+                        className="px-4 py-2 rounded-full bg-[#141413] text-[#FAF8F3] text-xs font-medium hover:bg-[#B85D3B] transition-colors cursor-pointer"
+                      >
+                        Read UX Case Study
+                      </button>
+
+                      <a
+                        href={study.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#141413]/15 bg-[#F4F1EA] text-xs font-medium text-[#141413] hover:bg-[#E9E4D8] transition-colors"
+                      >
+                        <span>Visit Live Site</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Design Process */}
+        <section
+          id="process"
+          className="border-t border-[#141413]/10 py-16 sm:py-24 max-w-6xl mx-auto px-5 sm:px-8"
+        >
+          <div className="mb-12">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#B85D3B]">
+              How I Work
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.02em] mt-1.5 text-[#141413]">
+              From rough idea to{' '}
+              <span className="font-serif italic font-normal text-[1.08em]">shipped interface</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {PROCESS_STEPS.map((step) => (
+              <div
+                key={step.num}
+                className="p-6 rounded-2xl bg-[#FAF8F3] border border-[#141413]/12 flex flex-col justify-between gap-4"
+              >
+                <span className="text-xs font-mono text-[#B85D3B]">{step.num}</span>
+                <div>
+                  <h3 className="text-base font-bold text-[#141413] mb-2">{step.title}</h3>
+                  <p className="text-sm text-[#57534E] leading-relaxed">{step.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* About & Resume Snapshot */}
+        <section
+          id="about"
+          className="border-t border-[#141413]/10 py-16 sm:py-24 max-w-6xl mx-auto px-5 sm:px-8"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-6 space-y-4">
+              <span className="text-xs font-mono uppercase tracking-wider text-[#B85D3B]">
+                About &amp; Resume
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-[#141413]">
+                Designer mindset,{' '}
+                <span className="font-serif italic font-normal text-[1.08em]">builder hands</span>.
+              </h2>
+              <p className="text-sm sm:text-base text-[#57534E] leading-relaxed">
+                I’m pursuing my B.Tech in Computer Science Engineering (2024–2028) at Vikrant
+                University, Gwalior, and working independently on digital products since May 2025.
+              </p>
+              <p className="text-sm sm:text-base text-[#57534E] leading-relaxed">
+                Because I both design user flows and implement them in React, TypeScript, and
+                Tailwind CSS, clients get interfaces that are thoughtful, fast, and ready for real
+                users.
+              </p>
+
+              <div className="pt-2">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#57534E] block mb-2.5">
+                  Capabilities &amp; Stack
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {TOOLKIT.map((skill) => (
+                    <span
+                      key={skill}
+                      className="text-xs px-3 py-1.5 rounded-full bg-[#FAF8F3] border border-[#141413]/12 text-[#141413] font-medium"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 rounded-2xl bg-[#FAF8F3] border border-[#141413]/12 p-6 sm:p-7 space-y-5">
+              <div className="flex items-center justify-between border-b border-[#141413]/10 pb-3">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#57534E]">
+                  Resume Snapshot
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs text-[#57534E]">
+                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                  Gwalior, India
+                </span>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#141413]">
+                      UI/UX Designer &amp; Full-Stack Builder
+                    </h3>
+                    <p className="text-xs text-[#57534E] mt-0.5">Independent · Remote</p>
+                  </div>
+                  <span className="text-xs font-mono text-[#57534E] shrink-0">
+                    May 2025 – Present
+                  </span>
+                </div>
+
+                <div className="flex items-start justify-between gap-4 pt-3 border-t border-[#141413]/10">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#141413]">
+                      B.Tech in Computer Science Engineering
+                    </h3>
+                    <p className="text-xs text-[#57534E] mt-0.5">Vikrant University</p>
+                  </div>
+                  <span className="text-xs font-mono text-[#57534E] shrink-0">2024 – 2028</span>
+                </div>
+
+                <div className="pt-3 border-t border-[#141413]/10 space-y-1.5">
+                  <span className="text-xs font-mono text-[#57534E]">Key Shipped Work</span>
+                  <p className="text-[13px] text-[#141413]/85 leading-relaxed">
+                    Density Resume Builder (ATS Checker &amp; AI Rewriter) · Arambh (Gamified
+                    Coding Platform) · Posham Pa (Organic Restaurant Website) · Praman (Healthcare
+                    SaaS)
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact CTA */}
+        <section
+          id="contact"
+          className="border-t border-[#141413]/10 py-16 sm:py-24 max-w-6xl mx-auto px-5 sm:px-8"
+        >
+          <div className="rounded-2xl bg-[#141413] text-[#FAF8F3] p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div className="space-y-3 max-w-xl">
+              <span className="text-xs font-mono uppercase tracking-wider text-[#E9E4D8]/70">
+                Let’s work together
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.02em]">
+                Have a product that needs a{' '}
+                <span className="font-serif italic font-normal text-[#E59877] text-[1.08em]">
+                  cleaner interface
+                </span>
+                ?
+              </h2>
+              <p className="text-sm text-[#E9E4D8]/80 leading-relaxed">
+                Open to UI/UX design collaborations, freelance web projects, and product internships.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setContactOpen(true)}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#FAF8F3] text-[#141413] text-sm font-medium hover:bg-[#E9E4D8] transition-colors cursor-pointer"
+              >
+                <Mail className="w-4 h-4" aria-hidden="true" />
+                <span>Start a Project</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-white/20 text-sm font-medium text-[#FAF8F3] hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check className="w-4 h-4 text-[#86EFAC]" aria-hidden="true" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4" aria-hidden="true" />
+                    <span>{EMAIL}</span>
+                  </>
+                )}
+              </button>
+
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full border border-white/20 text-sm font-medium text-[#FAF8F3] hover:bg-white/10 transition-colors"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
-      <Footer />
-      
-      {/* Folio Info */}
-      <div className="fixed bottom-8 right-6 md:right-16 text-[8px] font-sans font-bold text-editorial-black/10 tracking-[0.5em] uppercase z-50 pointer-events-none hidden sm:block">
-        Vol. 42-A // Series DSA
-      </div>
+
+      {/* Footer */}
+      <footer className="border-t border-[#141413]/10 py-8 max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#57534E]">
+        <span>© {new Date().getFullYear()} Alok Sharma · UI/UX &amp; Product Designer</span>
+        <div className="flex items-center gap-5">
+          <a
+            href="https://www.densityresumebuilder.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#141413] transition-colors"
+          >
+            Density
+          </a>
+          <a
+            href="https://arambh-l9ja8a2xx-alok-sharma-001s-projects.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#141413] transition-colors"
+          >
+            Arambh
+          </a>
+          <a
+            href="https://hotel-website-58dqp88oo-alok-sharma-001s-projects.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#141413] transition-colors"
+          >
+            Posham Pa
+          </a>
+        </div>
+      </footer>
+
+      <CaseStudyModal study={selectedStudy} onClose={() => setSelectedStudy(null)} />
+      <ContactModal
+        open={contactOpen}
+        onClose={() => setContactOpen(false)}
+        email={EMAIL}
+      />
     </div>
   );
 }

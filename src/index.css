@@ -1,42 +1,75 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
-  
-  --color-editorial-bg: #F4F1EA;
-  --color-editorial-black: #1A1A1A;
-  --color-editorial-gold: #C5A059;
-  --color-editorial-accent: #3A3A3A;
-  --color-editorial-muted: #4A4A4A;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bone: #F4F1EA;
+  --color-alabaster: #FAF8F3;
+  --color-sand: #E9E4D8;
+  --color-ink: #141413;
+  --color-stone: #57534E;
+  --color-clay: #B85D3B;
+  --color-sage: #2F5E4E;
 }
 
 @layer base {
+  html {
+    background-color: #F4F1EA;
+    color: #141413;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
-    @apply bg-editorial-bg text-editorial-black antialiased font-sans;
+    font-family: var(--font-sans);
+    background-color: #F4F1EA;
+    color: #141413;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B85D3B;
+    outline-offset: 2px;
   }
 }
 
-.bg-noise {
+.paper-grain {
   position: fixed;
-  top: 0; left: 0; width: 100vw; height: 100vh;
+  inset: 0;
   pointer-events: none;
-  z-index: 50;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  z-index: 40;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-.editorial-grid-line {
-  @apply fixed top-0 bottom-0 w-px bg-black/5 pointer-events-none z-40;
+dialog:modal {
+  overscroll-behavior: contain;
 }
 
-.glass-panel { 
-  background: rgba(255, 255, 255, 0.7); 
-  backdrop-filter: blur(40px); 
-  border: 1px solid rgba(0, 0, 0, 0.1); 
+dialog::backdrop {
+  background-color: rgba(20, 20, 19, 0.56);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
-.plate-shadow {
-  box-shadow: 20px 20px 60px #d9d6ce, -20px -20px 60px #ffffff;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
