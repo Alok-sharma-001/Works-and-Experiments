@@ -1,20 +1,46 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Works & Experiments — Alok Sharma
 
-# Run and deploy your AI Studio app
+UI/UX & Product Design portfolio showcasing live web products, UX case studies, and frontend engineering craft.
 
-This contains everything you need to run your app locally.
+---
 
-View your app in AI Studio: https://ai.studio/apps/fbd1d37d-469e-487f-8073-a3c715454139
+## Featured Case Studies
 
-## Run Locally
+| # | Project | Focus | Live Link |
+|---|---------|-------|-----------|
+| 01 | **Density Resume Builder** | ATS Score Checker, AI Bullet Rewriter & Templates | [densityresumebuilder.in](https://www.densityresumebuilder.in/) |
+| 02 | **Arambh** | Gamified Coding Platform, Step Debugger & Progression Maps | [Live on Vercel](https://arambh-l9ja8a2xx-alok-sharma-001s-projects.vercel.app) |
+| 03 | **Posham Pa** | Organic Restaurant Storefront, Menu Filters & Table Booking | [Live on Vercel](https://hotel-website-58dqp88oo-alok-sharma-001s-projects.vercel.app) |
 
-**Prerequisites:**  Node.js
+---
 
+## Design & Technical Stack
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- **Aesthetic:** Matte warm bone & ink editorial system (`#F4F1EA` / `#FAF8F3` / `#141413` / `#B85D3B`)
+- **Typography:** Bricolage Grotesque, Instrument Serif, Plus Jakarta Sans, and JetBrains Mono
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, Lucide Icons
+- **Contact Flow:** Accessible `<dialog>` inquiry modal wired to FormSubmit with Gmail and clipboard fallbacks
+- **Deployment:** Configured for Vercel via `vercel.json`
+
+---
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run lint
+npm run build
+```
+
+---
+
+## Contact
+
+- **Email:** aloksharma.dev0@gmail.com
+- **GitHub:** [Alok-sharma-001](https://github.com/Alok-sharma-001)
