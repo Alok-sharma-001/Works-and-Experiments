@@ -23,6 +23,12 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: #F4F1EA;
@@ -58,6 +64,19 @@ dialog:modal {
   overscroll-behavior: contain;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: dialog-enter 180ms ease-out both;
+  }
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+}
+
 dialog::backdrop {
   background-color: rgba(20, 20, 19, 0.56);
   backdrop-filter: blur(2px);
@@ -65,11 +84,25 @@ dialog::backdrop {
   overscroll-behavior: contain;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+.scroll-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress-bar {
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }

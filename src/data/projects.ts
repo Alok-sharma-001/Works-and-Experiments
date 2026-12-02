@@ -20,43 +20,8 @@ export interface CaseStudy {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: 'density',
-    index: '01',
-    title: 'Density Resume Builder',
-    domain: 'densityresumebuilder.in',
-    image: '/projects/density.png',
-    category: 'SaaS Product · Career Tooling',
-    role: 'UI/UX Design & Full-Stack Build',
-    status: 'Live Product',
-    liveUrl: 'https://www.densityresumebuilder.in/',
-    tagline: 'Turning stressful resume formatting into a structured, ATS-aware writing flow.',
-    summary:
-      'An end-to-end resume studio featuring curated templates, an instant ATS compatibility score checker, and an AI-assisted bullet rewriter built for clarity over clutter.',
-    problem:
-      'Job seekers struggle with bloated document editors, unpredictable ATS parsing failures, and generic bullet phrasing—often spending hours fixing margins instead of improving content.',
-    uxApproach:
-      'Designed a distraction-free workspace with structured section inputs, live print-accurate preview, and contextual ATS + AI rewrite feedback right where the user writes.',
-    decisions: [
-      'Live ATS score breakdown paired directly with actionable keyword gaps instead of opaque ratings.',
-      'One-click AI bullet rewriter positioned inline beside experience fields to preserve user control.',
-      'Template switcher with consistent typographic hierarchy so changing layouts never breaks flow.',
-    ],
-    deliverables: [
-      'Multi-template layout system',
-      'ATS score feedback UI',
-      'Inline AI rewrite workflow',
-      'Live print-ready preview',
-    ],
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'ATS Scoring', 'AI Rewriter'],
-    palette: [
-      { label: 'Paper', hex: '#FAF8F3' },
-      { label: 'Ink', hex: '#141413' },
-      { label: 'Emerald', hex: '#10B981' },
-    ],
-  },
-  {
     id: 'arambh',
-    index: '02',
+    index: '01',
     title: 'Arambh',
     domain: 'arambh.vercel.app',
     image: '/projects/arambh.png',
@@ -91,7 +56,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'posham-pa',
-    index: '03',
+    index: '02',
     title: 'Posham Pa',
     domain: 'hotel-website.vercel.app',
     image: '/projects/posham-pa.png',
@@ -122,6 +87,41 @@ export const CASE_STUDIES: CaseStudy[] = [
       { label: 'Cream', hex: '#F7F3EE' },
       { label: 'Forest', hex: '#3D5A4C' },
       { label: 'Espresso', hex: '#2A2520' },
+    ],
+  },
+  {
+    id: 'density',
+    index: '03',
+    title: 'Density Resume Builder',
+    domain: 'densityresumebuilder.in',
+    image: '/projects/density.png',
+    category: 'SaaS Product · Career Tooling',
+    role: 'UI/UX Design & Full-Stack Build',
+    status: 'Live Product',
+    liveUrl: 'https://www.densityresumebuilder.in/',
+    tagline: 'Turning stressful resume formatting into a structured, ATS-aware writing flow.',
+    summary:
+      'An end-to-end resume studio featuring curated templates, an instant ATS compatibility score checker, and an AI-assisted bullet rewriter built for clarity over clutter.',
+    problem:
+      'Job seekers struggle with bloated document editors, unpredictable ATS parsing failures, and generic bullet phrasing—often spending hours fixing margins instead of improving content.',
+    uxApproach:
+      'Designed a distraction-free workspace with structured section inputs, live print-accurate preview, and contextual ATS + AI rewrite feedback right where the user writes.',
+    decisions: [
+      'Live ATS score breakdown paired directly with actionable keyword gaps instead of opaque ratings.',
+      'One-click AI bullet rewriter positioned inline beside experience fields to preserve user control.',
+      'Template switcher with consistent typographic hierarchy so changing layouts never breaks flow.',
+    ],
+    deliverables: [
+      'Multi-template layout system',
+      'ATS score feedback UI',
+      'Inline AI rewrite workflow',
+      'Live print-ready preview',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'ATS Scoring', 'AI Rewriter'],
+    palette: [
+      { label: 'Paper', hex: '#FAF8F3' },
+      { label: 'Ink', hex: '#141413' },
+      { label: 'Emerald', hex: '#10B981' },
     ],
   },
 ];

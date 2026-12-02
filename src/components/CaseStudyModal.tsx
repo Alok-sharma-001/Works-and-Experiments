@@ -1,15 +1,17 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
-import { CaseStudy } from '../data/projects';
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
+import { CASE_STUDIES, CaseStudy } from '../data/projects';
 import { ProjectPreview } from './ProjectMockups';
 
 interface CaseStudyModalProps {
   study: CaseStudy | null;
   onClose: () => void;
+  onSelectStudy?: (study: CaseStudy) => void;
 }
 
-export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
+export function CaseStudyModal({ study, onClose, onSelectStudy }: CaseStudyModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -17,12 +19,21 @@ export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
 
     if (study) {
       if (!dialog.open) dialog.showModal();
+      if (bodyRef.current) bodyRef.current.scrollTop = 0;
     } else if (dialog.open) {
       dialog.close();
     }
   }, [study]);
 
   if (!study) return null;
+
+  const currentIdx = CASE_STUDIES.findIndex((item) => item.id === study.id);
+  const prevStudy =
+    currentIdx >= 0
+      ? CASE_STUDIES[(currentIdx - 1 + CASE_STUDIES.length) % CASE_STUDIES.length]
+      : null;
+  const nextStudy =
+    currentIdx >= 0 ? CASE_STUDIES[(currentIdx + 1) % CASE_STUDIES.length] : null;
 
   return (
     <dialog
@@ -58,9 +69,9 @@ export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
         </div>
 
         {/* Modal Body */}
-        <div className="overflow-y-auto px-6 py-6 space-y-6">
+        <div ref={bodyRef} className="overflow-y-auto px-6 py-6 space-y-6">
           <div className="rounded-xl overflow-hidden border border-[#141413]/10">
-            <ProjectPreview study={study} aspectClass="aspect-[16/9]" />
+            <ProjectPreview study={study} aspectClass="aspect-[16/9]" priority />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -135,12 +146,35 @@ export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
           </div>
 
           <div className="pt-4 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-mono text-[#57534E]">{study.role}</span>
+            <div className="flex flex-wrap items-center gap-2">
+              {onSelectStudy && prevStudy && nextStudy ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => onSelectStudy(prevStudy)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#141413]/15 bg-[#F4F1EA] text-xs font-medium text-[#141413] hover:bg-[#E9E4D8] active:scale-[0.98] transition-[background-color,transform] cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{prevStudy.title}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onSelectStudy(nextStudy)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#141413]/15 bg-[#F4F1EA] text-xs font-medium text-[#141413] hover:bg-[#E9E4D8] active:scale-[0.98] transition-[background-color,transform] cursor-pointer"
+                  >
+                    <span>{nextStudy.title}</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </>
+              ) : (
+                <span className="text-xs font-mono text-[#57534E]">{study.role}</span>
+              )}
+            </div>
             <a
               href={study.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141413] text-[#FAF8F3] text-xs font-medium hover:bg-[#B85D3B] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141413] text-[#FAF8F3] text-xs font-medium hover:bg-[#B85D3B] active:scale-[0.98] transition-[background-color,transform]"
             >
               <span>Open Live Project</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

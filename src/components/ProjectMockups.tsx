@@ -4,11 +4,13 @@ import { CaseStudy } from '../data/projects';
 interface ProjectPreviewProps {
   study: Pick<CaseStudy, 'title' | 'domain' | 'image'>;
   aspectClass?: string;
+  priority?: boolean;
 }
 
 export function ProjectPreview({
   study,
   aspectClass = 'aspect-[16/10]',
+  priority = false,
 }: ProjectPreviewProps) {
   return (
     <div className="w-full h-full bg-[#EAE5DB] p-3 sm:p-4 flex flex-col justify-center">
@@ -31,8 +33,10 @@ export function ProjectPreview({
           <img
             src={study.image}
             alt={`${study.title} live product interface`}
-            loading="lazy"
-            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
+            fetchPriority={priority ? 'high' : 'auto'}
+            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         </div>
       </div>
