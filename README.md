@@ -8,7 +8,7 @@ UI/UX & Product Design portfolio showcasing live web products, UX case studies, 
 
 | # | Project | Focus | Live Link |
 |---|---------|-------|-----------|
-| 01 | **Arambh** | Gamified Coding Platform, Step Debugger & Progression Maps | [Live on Vercel](https://arambh-l9ja8a2xx-alok-sharma-001s-projects.vercel.app) |
+| 01 | **Arambh** | Gamified Coding Platform, Step Debugger & Progression Maps | [Live on Vercel](https://arambh-git-main-alok-sharma-001s-projects.vercel.app/) |
 | 02 | **Posham Pa** | Organic Restaurant Storefront, Menu Filters & Table Booking | [Live on Vercel](https://hotel-website-58dqp88oo-alok-sharma-001s-projects.vercel.app) |
 | 03 | **Density Resume Builder** | ATS Score Checker, AI Bullet Rewriter & Templates | [densityresumebuilder.in](https://www.densityresumebuilder.in/) |
 

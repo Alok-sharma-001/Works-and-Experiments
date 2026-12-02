@@ -28,7 +28,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: 'EdTech · Gamified Coding Platform',
     role: 'Product Design & Frontend Architecture',
     status: 'Live on Vercel',
-    liveUrl: 'https://arambh-l9ja8a2xx-alok-sharma-001s-projects.vercel.app',
+    liveUrl: 'https://arambh-git-main-alok-sharma-001s-projects.vercel.app/',
     tagline: 'Making step-by-step code debugging feel like exploring a world map.',
     summary:
       'A quest-driven coding platform combining world/region progression maps, an embedded Monaco editor with line-by-line execution steps, boss challenges, and certificates.',
@@ -131,25 +131,25 @@ export const PROCESS_STEPS = [
     num: '01',
     title: 'Frame the Problem',
     detail:
-      'Audit user friction, define the core journey, and cut out elements that add cognitive load.',
+      'Audit user friction, map core journeys, and remove steps that add unnecessary cognitive load.',
   },
   {
     num: '02',
     title: 'Structure & Wireframe',
     detail:
-      'Map information architecture, edge cases, and low-fidelity flows before styling components.',
+      'Define information architecture, edge cases, and low-fidelity flows before visual styling.',
   },
   {
     num: '03',
-    title: 'Craft Matte Systems',
+    title: 'Build Design Systems',
     detail:
-      'Build readable typographic hierarchy, contrast-checked palettes, and calm spacing rhythm.',
+      'Establish clear typographic hierarchy, accessible contrast tokens, and consistent spacing.',
   },
   {
     num: '04',
     title: 'Prototype & Ship',
     detail:
-      'Validate interactions directly in React & TypeScript so what gets designed is what ships.',
+      'Validate interactions directly in React & TypeScript so shipped software matches design intent.',
   },
 ];
 
